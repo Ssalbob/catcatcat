@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고양이 키우기 시뮬레이션</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1 id="main-title">🐾 고양이 키우기 시뮬레이션</h1>
+        <nav>
+            <ul class="nav-menu">
+                <li onclick="changeTab('home')">홈</li>
+                <li onclick="changeTab('bath')">욕실</li>
+                <li onclick="changeTab('explore')">외출</li>
+                <li onclick="changeTab('health')">건강</li>
+                <li onclick="changeTab('shop')">상점</li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="game-container">
+        
+        <div id="adoption-screen">
+            <h2>새로운 가족 맞이하기</h2>
+            <p>당신의 고양이를 선택하고 이름을 지어주세요!</p>
+            <div class="cat-options">
+                <div class="cat-card" onclick="selectCat('orange')">
+                    <span class="cat-visual">🐈</span><span class="cat-type">치즈 태비</span>
+                </div>
+                <div class="cat-card" onclick="selectCat('black')">
+                    <span class="cat-visual">🐈‍⬛</span><span class="cat-type">검은 고양이</span>
+                </div>
+                <div class="cat-card" onclick="selectCat('calico')">
+                    <span class="cat-visual">🐱</span><span class="cat-type">삼색이</span>
+                </div>
+            </div>
+            <div class="name-section">
+                <input type="text" id="cat-name-input" placeholder="고양이 이름을 입력해 주세요">
+                <button id="adopt-btn" onclick="adoptCat()">입양하기</button>
+            </div>
+        </div>
+
+        <div id="game-screen" class="hidden">
+            <div id="tab-content">
+                
+                <div id="home-tab" class="tab-panel">
+                    <h2 id="cat-status-title">나의 고양이</h2>
+                    <div id="cat-display">😺</div>
+                    <div id="status-bubble" class="hidden">🚽...!!</div>
+                    
+                    <div class="stats">
+                        <p>배고픔: <span id="hunger">50</span></p>
+                        <p>청결도: <span id="cleanliness">✨ 100</span></p>
+                        <p>친밀도: <span id="closeness">❤️ 0</span></p>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="game-btn feed-btn" onclick="feed()">🍖 밥 주기</button>
+                        <button class="game-btn play-btn" onclick="playWithCat()">🧸 놀아주기</button>
+                    </div>
+                </div>
+
+                <div id="bath-tab" class="tab-panel hidden">
+                    <h2>🧼 야옹 욕실</h2>
+                    <div id="bath-cat-display">😺</div>
+                    <div class="btn-group">
+                        <button class="game-btn bath-btn" onclick="bathCat()">🚿 목욕시키기</button>
+                        <button class="game-btn toilet-btn" onclick="goToToilet()">🚽 화장실 가기</button>
+                    </div>
+                </div>
+
+                <div id="explore-tab" class="tab-panel hidden">
+                    <h2>🌳 냥이의 외출</h2>
+                    <p id="explore-location-text">현재 장소: 🏠 우리 집</p>
+                    <div class="location-cards">
+                        <div class="loc-card" onclick="moveLocation('home')">🏠<br>집</div>
+                        <div class="loc-card" onclick="moveLocation('hospital')">🏥<br>병원</div>
+                        <div class="loc-card" onclick="moveLocation('park')">🌲<br>공원</div>
+                    </div>
+                    <div id="location-desc">가장 안락한 우리 집입니다.</div>
+                </div>
+
+                <div id="health-tab" class="tab-panel hidden">
+                    <h2>🏥 건강 검진실</h2>
+                    <p>고양이의 상태를 체크하세요.</p>
+                    <div class="stats" style="text-align: center;">
+                        <p>누적 식사 횟수: <span id="stat-feed">0</span>회</p>
+                        <p>누적 놀이 횟수: <span id="stat-play">0</span>회</p>
+                    </div>
+                </div>
+
+                <div id="shop-tab" class="tab-panel hidden">
+                    <h2>🛒 야옹 상점</h2>
+                    <div class="shop-wallet">보유 코인: <span id="shop-coin">💰 0</span></div>
+                    
+                    <div class="shop-container">
+                        <div class="shop-section">
+                            <h3>🍖 식품 코너</h3>
+                            <button onclick="buyItem('food', '맛난 캔', 30)">맛난 캔 (30G)</button>
+                        </div>
+                        <div class="shop-section">
+                            <h3>🏥 건강 코너</h3>
+                            <button onclick="buyItem('health', '영양제', 50)">영양제 (50G)</button>
+                        </div>
+                        <div class="shop-section">
+                            <h3>🎾 장난감 코너</h3>
+                            <button onclick="buyItem('toy', '깃털 스틱', 40)">깃털 스틱 (40G)</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+/* ==========================================================================
+   1. 기본 초기화 및 여백 리셋
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Malgun Gothic', sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* ==========================================================================
+   2. 상단 헤더 & 메뉴 네비게이션 스타일
+   ========================================================================== */
+header {
+    width: 100%;
+    background-color: #ffffff;
+    padding: 20px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+#main-title {
+    font-size: 28px;
+    color: #ff9900;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.nav-menu li {
+    font-size: 17px;
+    font-weight: bold;
+    color: #555;
+    cursor: pointer;
+    padding: 5px 8px;
+    transition: all 0.3s ease;
+}
+
+.nav-menu li:hover {
+    color: #ff9900;
+    border-bottom: 2px solid #ff9900;
+}
+
+/* ==========================================================================
+   3. 게임 메인 컨테이너
+   ========================================================================== */
+.game-container {
+    margin-top: 40px;
+    background: white;
+    width: 450px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   4. [화면 1] 고양이 입양 창 스타일
+   ========================================================================== */
+.cat-options {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.cat-card {
+    flex: 1;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    padding: 15px 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cat-card:hover {
+    transform: translateY(-3px);
+    border-color: #ddd;
+}
+
+.cat-card.selected {
+    border-color: #ff9900;
+    background-color: #fff9f0;
+}
+
+.cat-visual {
+    font-size: 45px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.cat-type {
+    font-size: 13px;
+    font-weight: bold;
+    color: #555;
+}
+
+.name-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#cat-name-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+    text-align: center;
+    outline: none;
+}
+
+#cat-name-input:focus {
+    border-color: #ff9900;
+}
+
+/* ==========================================================================
+   5. [화면 2] 실제 게임 플레이 화면 & 탭 내부 스타일
+   ========================================================================== */
+.tab-panel h2 {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.tab-panel p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+#cat-display, #bath-cat-display {
+    font-size: 80px;
+    margin: 30px 0;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.stats {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 30px;
+}
+
+.stats p {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+.stats p:last-child {
+    margin-bottom: 0;
+}
+
+#hunger { color: #2ed573; }
+#cleanliness { color: #1e90ff; }
+#closeness { color: #ff6b81; }
+
+/* ★ 상점 지갑 영역 스타일 디자인 */
+.shop-wallet {
+    background-color: #fff9eb;
+    border: 2px dashed #ffa502;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #444;
+    margin: 20px 0;
+}
+#shop-coin {
+    color: #ffa502;
+    font-size: 20px;
+}
+
+/* ==========================================================================
+   6. 버튼 공통 및 개별 스타일
+   ========================================================================== */
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#adopt-btn {
+    background-color: #ff9900;
+}
+#adopt-btn:hover {
+    background-color: #e68a00;
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.feed-btn { background-color: #2ed573; }
+.feed-btn:hover { background-color: #26af5f; }
+
+.play-btn { background-color: #1e90ff; }
+.play-btn:hover { background-color: #1c82e6; }
+
+.bath-btn { background-color: #a55eea; }
+.bath-btn:hover { background-color: #8854d0; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Malgun Gothic', sans-serif; }
+body { background-color: #f8f9fa; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+
+header { width: 100%; background-color: #ffffff; padding: 20px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center; position: sticky; top: 0; z-index: 100; }
+#main-title { font-size: 28px; color: #ff9900; margin-bottom: 15px; font-weight: bold; }
+.nav-menu { list-style: none; display: flex; justify-content: center; gap: 15px; }
+.nav-menu li { font-size: 16px; font-weight: bold; color: #555; cursor: pointer; padding: 5px 8px; transition: 0.3s; }
+.nav-menu li:hover { color: #ff9900; border-bottom: 2px solid #ff9900; }
+
+.game-container { margin-top: 40px; background: white; width: 450px; padding: 30px; border-radius: 20px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); text-align: center; position: relative;}
+.hidden { display: none !important; }
+
+/* 고양이 이모지 및 말풍선 */
+#cat-display, #bath-cat-display { font-size: 80px; margin: 30px 0; animation: float 2s infinite; position: relative; }
+#status-bubble { position: absolute; top: 0; right: 80px; background: #eee; padding: 5px 10px; border-radius: 15px; font-weight: bold; font-size: 14px; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+.stats { background-color: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 20px; text-align: left; padding-left: 30px; font-weight: bold; }
+.stats p { margin-bottom: 5px; }
+
+/* 상점 스타일 */
+.shop-wallet { background: #fff9eb; border: 2px dashed #ffa502; padding: 10px; border-radius: 10px; font-weight: bold; margin-bottom: 15px; }
+.shop-container { display: grid; gap: 15px; }
+.shop-section { background: #f1f2f6; padding: 10px; border-radius: 10px; }
+.shop-section h3 { font-size: 16px; margin-bottom: 8px; color: #2f3542; }
+.shop-section button { padding: 8px; font-size: 14px; background: #ffa502; margin-bottom: 5px; }
+
+/* 외출 카드 스타일 */
+.location-cards { display: flex; justify-content: space-around; margin: 20px 0; }
+.loc-card { background: #e1e2e1; padding: 15px; border-radius: 15px; cursor: pointer; transition: 0.2s; flex: 1; margin: 0 5px; font-weight: bold; }
+.loc-card:hover { background: #ff9900; color: white; }
+#location-desc { font-size: 14px; color: #666; font-style: italic; }
+
+/* 버튼 스타일 */
+button { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; color: white; cursor: pointer; }
+.btn-group { display: flex; gap: 10px; margin-top: 10px; }
+.feed-btn { background: #2ed573; }
+.play-btn { background: #1e90ff; }
+.bath-btn { background: #a55eea; }
+.toilet-btn { background: #747d8c; }
+#adopt-btn { background: #ff9900; margin-top: 10px; }
+
+/* 고양이 선택 카드 */
+.cat-options { display: flex; gap: 10px; margin: 20px 0; }
+.cat-card { flex: 1; border: 2px solid #eee; border-radius: 12px; padding: 10px; cursor: pointer; }
+.cat-card.selected { border-color: #ff9900; background: #fff9f0; }
+.cat-visual { font-size: 40px; display: block; }
+.cat-type { font-size: 12px; font-weight: bold; }
